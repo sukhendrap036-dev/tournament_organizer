@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournament Rules</title>
+    <style>
+        :root {
+            --primary-color: #2ecc71;
+            --background-dark: #1a1a1a;
+            --text-color: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--text-color);
+        }
+
+        .nav-bar {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .rules-section {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .rules-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .rules-list {
+            list-style: none;
+        }
+
+        .rules-list li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .rules-list li::before {
+            content: '•';
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+
+        .points-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .points-table th,
+        .points-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .points-table th {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--primary-color);
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .points-table tr:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .warning {
+            background-color: rgba(231, 76, 60, 0.2);
+            border-left: 4px solid #e74c3c;
+            padding: 1rem;
+            margin-top: 2rem;
+            border-radius: 5px;
+        }
+
+        .warning h3 {
+            color: #e74c3c;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="main1.html" class="nav-logo">Free Fire Tournament</a>
+            <div class="nav-links">
+                <a href="main1.html">Home</a>
+                <a href="registration.html">Register</a>
+                <a href="tournament.html">Tournament</a>
+                <a href="aboutus.html">About Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <h1>Tournament Rules</h1>
+            <p>Official rules and regulations for the Free Fire Tournament</p>
+        </div>
+
+        <div class="rules-section">
+            <h2>General Rules</h2>
+            <ul class="rules-list">
+                <li>All players must be registered with their valid Free Fire ID</li>
+                <li>Teams must consist of exactly 4 players for squad matches</li>
+                <li>Players must be present 15 minutes before their scheduled match time</li>
+                <li>Use of any hacks, mods, or unauthorized third-party software is strictly prohibited</li>
+                <li>Screen recording is mandatory for all matches</li>
+                <li>Team captains must be in the tournament Discord server</li>
+                <li>Substitutes can only be used between matches, not during a match</li>
+                <li>All players must use their registered in-game names</li>
+                <li>Teaming with other squads during matches is strictly prohibited</li>
+                <li>Any form of toxic behavior will result in immediate disqualification</li>
+            </ul>
+
+            <div class="warning">
+                <h3>Zero Tolerance Policy</h3>
+                <p>Any player found using hacks, cheats, or exploits will be permanently banned from all future tournaments. No warnings will be given.</p>
+            </div>
+        </div>
+
+        <div class="rules-section">
+            <h2>Points System</h2>
+            <table class="points-table">
+                <thead>
+                    <tr>
+                        <th>Position</th>
+                        <th>Battle Royale Points</th>
+                        <th>Clash Squad Points</th>
+                        <th>Kill Points</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1st Place</td>
+                        <td>20 points</td>
+                        <td>15 points</td>
+                        <td>2 points per kill</td>
+                    </tr>
+                    <tr>
+                        <td>2nd Place</td>
+                        <td>15 points</td>
+                        <td>10 points</td>
+                        <td>2 points per kill</td>
+                    </tr>
+                    <tr>
+                        <td>3rd Place</td>
+                        <td>12 points</td>
+                        <td>8 points</td>
+                        <td>2 points per kill</td>
+                    </tr>
+                    <tr>
+                        <td>4th Place</td>
+                        <td>8 points</td>
+                        <td>6 points</td>
+                        <td>2 points per kill</td>
+                    </tr>
+                    <tr>
+                        <td>5th Place</td>
+                        <td>6 points</td>
+                        <td>4 points</td>
+                        <td>2 points per kill</td>
+                    </tr>
+                    <tr>
+                        <td>6th-10th Place</td>
+                        <td>4 points</td>
+                        <td>2 points</td>
+                        <td>2 points per kill</td>
+                    </tr>
+                    <tr>
+                        <td>11th-15th Place</td>
+                        <td>2 points</td>
+                        <td>1 point</td>
+                        <td>2 points per kill</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

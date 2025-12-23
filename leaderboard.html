@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournament Leaderboard</title>
+    <style>
+        :root {
+            --primary-color: #2ecc71;
+            --background-dark: #1a1a1a;
+            --text-color: #ffffff;
+            --gold: #ffd700;
+            --silver: #c0c0c0;
+            --bronze: #cd7f32;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--text-color);
+        }
+
+        .nav-bar {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .leaderboard-section {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .leaderboard-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .top-teams {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .team-card.gold::before {
+            background-color: var(--gold);
+        }
+
+        .team-card.silver::before {
+            background-color: var(--silver);
+        }
+
+        .team-card.bronze::before {
+            background-color: var(--bronze);
+        }
+
+        .team-rank {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .gold .team-rank { color: var(--gold); }
+        .silver .team-rank { color: var(--silver); }
+        .bronze .team-rank { color: var(--bronze); }
+
+        .team-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-stats {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .top-teams {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="main1.html" class="nav-logo">Free Fire Tournament</a>
+            <div class="nav-links">
+                <a href="main1.html">Home</a>
+                <a href="registration.html">Register</a>
+                <a href="tournament.html">Tournament</a>
+                <a href="aboutus.html">About Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <h1>Tournament Leaderboard</h1>
+            <p>Top performing teams across different match types</p>
+        </div>
+
+        <div class="leaderboard-section">
+            <h2>Battle Royale - Squad</h2>
+            <div class="top-teams">
+                <div class="team-card gold">
+                    <div class="team-rank">#1</div>
+                    <div class="team-name">Team Samurai</div>
+                    <div class="team-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">32</span>
+                            <span>Kills</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">3</span>
+                            <span>Wins</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-card silver">
+                    <div class="team-rank">#2</div>
+                    <div class="team-name">Phoenix Squad</div>
+                    <div class="team-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">28</span>
+                            <span>Kills</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">2</span>
+                            <span>Wins</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-card bronze">
+                    <div class="team-rank">#3</div>
+                    <div class="team-name">Dragon Warriors</div>
+                    <div class="team-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">25</span>
+                            <span>Kills</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">2</span>
+                            <span>Wins</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="leaderboard-section">
+            <h2>Clash Squad - 4v4</h2>
+            <div class="top-teams">
+                <div class="team-card gold">
+                    <div class="team-rank">#1</div>
+                    <div class="team-name">Elite Force</div>
+                    <div class="team-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">45</span>
+                            <span>Kills</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">4</span>
+                            <span>Wins</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-card silver">
+                    <div class="team-rank">#2</div>
+                    <div class="team-name">Shadow Hunters</div>
+                    <div class="team-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">38</span>
+                            <span>Kills</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">3</span>
+                            <span>Wins</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-card bronze">
+                    <div class="team-rank">#3</div>
+                    <div class="team-name">Ninja Squad</div>
+                    <div class="team-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">35</span>
+                            <span>Kills</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">2</span>
+                            <span>Wins</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
