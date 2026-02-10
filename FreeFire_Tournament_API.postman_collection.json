@@ -1,0 +1,126 @@
+{
+  "info": {
+    "name": "Free Fire Tournament API",
+    "description": "API collection for Free Fire Tournament website",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Team Registration",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/register",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "register"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"teamName\": \"Alpha Squad\",\n  \"captain\": \"John Doe\",\n  \"members\": [\"Member1\", \"Member2\", \"Member3\"],\n  \"contactNumber\": \"+1234567890\",\n  \"email\": \"team@example.com\"\n}"
+        },
+        "description": "Register a new team for the tournament"
+      }
+    },
+    {
+      "name": "Get Schedule",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/schedule",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "schedule"]
+        },
+        "description": "Get the tournament schedule"
+      }
+    },
+    {
+      "name": "Get BR Leaderboard",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/leaderboard/BR",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "leaderboard", "BR"]
+        },
+        "description": "Get Battle Royale leaderboard"
+      }
+    },
+    {
+      "name": "Get CS Leaderboard",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/leaderboard/CS",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "leaderboard", "CS"]
+        },
+        "description": "Get Clash Squad leaderboard"
+      }
+    },
+    {
+      "name": "Update Match Status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/matches/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "matches", "1"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"In Progress\",\n  \"registeredTeams\": 25\n}"
+        },
+        "description": "Update match status and registered teams count"
+      }
+    },
+    {
+      "name": "Update Leaderboard",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/leaderboard/update",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "leaderboard", "update"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"teamName\": \"Alpha Squad\",\n  \"kills\": 5,\n  \"wins\": 1,\n  \"matchType\": \"BR\"\n}"
+        },
+        "description": "Update team's kills and wins in leaderboard"
+      }
+    }
+  ]
+}
